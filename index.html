@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modern OnWorks</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; background: #f0f0f0; }
+    iframe { width: 90vw; height: 80vh; border: none; margin-top: 20px; }
+    select, button { padding: 10px; margin: 10px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Launch a Linux Desktop</h1>
+  <select id="distro">
+    <option value="ubuntu">Ubuntu XFCE</option>
+    <option value="debian">Debian LXDE</option>
+    <option value="fedora">Fedora XFCE</option>
+  </select>
+  <button onclick="launch()">Launch</button>
+  <div id="session"></div>
+
+  <script>
+    async function launch() {
+      const distro = document.getElementById("distro").value;
+      const res = await fetch(`/launch?distro=${distro}`);
+      const { url } = await res.json();
+      document.getElementById("session").innerHTML = `<iframe src="${url}"></iframe>`;
+    }
+  </script>
+</body>
+</html>
